@@ -16,6 +16,10 @@ It does not fetch data and does not create paginators. The route handler must re
 composer require componenta/http-paginate-interceptor
 ```
 
+The package supports Interceptor 3 and 4. Composer selects a branch that fits the PHP version and application dependencies.
+
+On PHP 8.4 with Interceptor 3, use Symfony's PHP 8.3 polyfill 1.30 or later to avoid startup deprecations. The development dependency set selects a compatible version.
+
 ## Quick Start
 
 ```php
@@ -52,13 +56,15 @@ use Componenta\Interceptor\Http\Paginate;
 public function index(): PaginatorInterface {}
 ```
 
+The navigation URLs are part of the `ResourcePaginator` payload. The response interceptor or application serializer sends that payload in the chosen format.
+
 ## HTTP Request In Context
 
 `prev` and `next` generation requires the current `ServerRequestInterface`. `componenta/router-app` passes the HTTP request into callable context when executing route handlers. If `#[Paginate]` receives a paginator without that request attribute, it throws `LogicException`.
 
 ## Scope
 
-`#[Paginate]` is restricted to `Scope::HTTP`.
+`#[Paginate]` declares `Scope::HTTP` for pipelines that select interceptors by scope. Router App sets this scope and the request attribute together.
 
 ## License
 

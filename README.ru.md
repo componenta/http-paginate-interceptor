@@ -16,6 +16,10 @@ HTTP-перехватчик для `componenta/interceptor`, который пр
 composer require componenta/http-paginate-interceptor
 ```
 
+Пакет поддерживает Interceptor 3 и 4. Composer выбирает версию по версии PHP и зависимостям приложения.
+
+На PHP 8.4 с Interceptor 3 используйте Symfony PHP 8.3 Polyfill 1.30 или новее для чистого запуска. Зависимости разработки выбирают совместимую версию.
+
 ## Быстрый старт
 
 ```php
@@ -52,13 +56,15 @@ use Componenta\Interceptor\Http\Paginate;
 public function index(): PaginatorInterface {}
 ```
 
+Навигационные ссылки входят в полезную нагрузку `ResourcePaginator`. Перехватчик ответа или сериализатор приложения отправляет её в выбранном формате.
+
 ## HTTP-запрос в контексте
 
 Для генерации `prev` и `next` нужен текущий `ServerRequestInterface`. `componenta/router-app` передает HTTP-запрос в callable context при выполнении обработчика маршрута. Если `#[Paginate]` получает пагинатор без request attribute, он бросает `LogicException`.
 
 ## Область выполнения
 
-`#[Paginate]` ограничен областью `Scope::HTTP`.
+`#[Paginate]` объявляет `Scope::HTTP` для конвейеров, которые выбирают перехватчики по области выполнения. Router App задаёт эту область вместе с атрибутом запроса.
 
 ## Лицензия
 
