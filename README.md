@@ -16,15 +16,14 @@ It does not fetch data and does not create paginators. The route handler must re
 composer require componenta/http-paginate-interceptor
 ```
 
-The package supports Interceptor 3 and 4. Composer selects a branch that fits the PHP version and application dependencies.
-
-On PHP 8.4 with Interceptor 3, use Symfony's PHP 8.3 polyfill 1.30 or later to avoid startup deprecations. The development dependency set selects a compatible version.
+The current stack uses Interceptor 4 on PHP 8.5.13+.
 
 ## Quick Start
 
 ```php
 use Componenta\Interceptor\Http\Attribute\Respond;
 use Componenta\Interceptor\Http\Paginate;
+use Componenta\Stdlib\PaginatorInterface;
 
 final class PostController
 {

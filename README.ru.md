@@ -16,15 +16,14 @@ HTTP-перехватчик для `componenta/interceptor`, который пр
 composer require componenta/http-paginate-interceptor
 ```
 
-Пакет поддерживает Interceptor 3 и 4. Composer выбирает версию по версии PHP и зависимостям приложения.
-
-На PHP 8.4 с Interceptor 3 используйте Symfony PHP 8.3 Polyfill 1.30 или новее для чистого запуска. Зависимости разработки выбирают совместимую версию.
+В текущем комплекте используется Interceptor 4 на PHP 8.5.13+.
 
 ## Быстрый старт
 
 ```php
 use Componenta\Interceptor\Http\Attribute\Respond;
 use Componenta\Interceptor\Http\Paginate;
+use Componenta\Stdlib\PaginatorInterface;
 
 final class PostController
 {
